@@ -1,0 +1,15 @@
+[project]
+name = "expense-manager-dashboard"
+version = "0.1.0"
+description = "Standalone FastAPI dashboard for Expense Agent human review."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "jinja2>=3.1.0",
+    "google-adk[gcp]>=2.6.1,<3.0.0",
+    "google-cloud-aiplatform[agent-engines]>=1.156.0",
+]
+
+[tool.uv]
+package = false

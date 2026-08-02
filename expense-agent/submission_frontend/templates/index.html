@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense Control Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar glass">
+        <div><p class="eyebrow">OPERATIONS / HUMAN REVIEW</p><h1>Expense <em>Control Room</em></h1></div>
+        <button id="refresh-button" class="refresh" aria-label="Refresh reviews"><span>↻</span> Refresh</button>
+      </header>
+      <section class="hero glass"><div><p class="eyebrow">LIVE QUEUE</p><h2>Manager approvals, without the busywork.</h2></div><div class="stat"><span id="pending-count">—</span><small>open reviews</small></div></section>
+      <section id="loading" class="loading"><i></i><span>Syncing review queue…</span></section>
+      <section id="empty-state" class="empty glass" hidden><div class="check">✓</div><h2>All clear</h2><p>No expense approvals are waiting for a decision.</p></section>
+      <section id="cards" class="cards" aria-live="polite"></section>
+    </main>
+    <aside id="review-modal" class="modal" aria-hidden="true"><div class="modal-panel glass"><button id="close-modal" class="close" aria-label="Close">×</button><p class="eyebrow">COMPLIANCE REVIEW</p><h2>Confirm manager decision</h2><div id="review-detail" class="review-detail"></div><div class="modal-actions"><button id="modal-reject" class="secondary">Reject expense</button><button id="modal-approve" class="primary">Approve expense</button></div></div></aside>
+    <div id="toasts" class="toasts"></div>
+    <script src="{{ url_for('static', path='app.js') }}"></script>
+  </body>
+</html>
